@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>ניהול | Joseph Voyages Disneyland</title>
+<style>
+:root{--night:#0b1636;--navy:#13245a;--ink:#141a33;--mute:#5f657c;--line:#e8e1d2;--line2:#d9d1bf;--gold:#c8a35a;--hi:#f0dba3;--lo:#94702f;--ivory:#faf7f1;--err:#b42318;--ok:#1d7a46}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+body{font-family:'Assistant','Arial Hebrew',Arial,sans-serif;background:var(--ivory);color:var(--ink);font-size:15.5px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--night);color:#fff;position:sticky;top:0;z-index:20}
+.top .w{display:flex;align-items:center;gap:14px;min-height:60px}
+.top b{font-weight:600;letter-spacing:.03em;direction:ltr}.top span{color:var(--hi);font-size:.9rem}
+.top button{margin-inline-start:auto;background:none;border:1px solid rgba(240,219,163,.45);color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer}
+.w{width:min(1180px,100% - 28px);margin-inline:auto}
+main{padding:22px 0 90px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{font-size:1.1rem;color:var(--navy);margin-bottom:4px}
+.card .sub{color:var(--mute);font-size:.88rem;margin-bottom:14px}
+label.l{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;min-height:42px;padding:8px 11px;border:1px solid var(--line2);border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(200,163,90,.3)}
+input[type=number]{direction:ltr;text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:#fff;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--gold)}
+.btn.p{background:var(--navy);color:#fff;border-color:var(--gold)}
+.btn.d{color:var(--err)}
+.btn.sm{min-height:34px;padding:0 10px;font-weight:500;font-size:.88rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.tabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;cursor:pointer;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--gold)}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.note{font-size:.88rem;color:var(--mute)}
+.msg{padding:10px 12px;border-radius:10px;font-size:.92rem;margin-bottom:12px}
+.msg.e{background:#fdecea;color:var(--err)}.msg.o{background:#e8f5ee;color:var(--ok)}.msg.i{background:#f8f4ea}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:.8rem}
+.rng{display:flex;gap:4px;align-items:center}.rng input{min-width:64px}.rng i{font-style:normal;color:var(--mute);font-size:.8rem}
+.scroll{overflow-x:auto}
+.room{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.room h3{font-size:1rem;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.b-hot{background:#fde7e1;color:#b2361a}.b-warm{background:#fdf3d9;color:#8a6212}.b-cold{background:#e7eef8;color:#2c4f86}
+.lead{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff}
+.lead header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.lead header b{font-size:1.05rem}.lead header time{color:var(--mute);font-size:.85rem;margin-inline-start:auto}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 16px;font-size:.9rem}
+.kv div span{color:var(--mute)}
+.lead .ctl{display:grid;grid-template-columns:160px 140px 1fr auto;gap:8px;margin-top:10px;align-items:start}
+.funnel .r{display:grid;grid-template-columns:220px 70px 1fr 120px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.bar{height:10px;border-radius:6px;background:#efe6d0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c8a35a,#94702f)}
+.funnel .h{font-weight:700;color:var(--navy);margin-top:12px;padding-top:6px}
+.drop{color:var(--err);font-size:.85rem}
+.st li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+.st .y{color:var(--ok);font-weight:700}.st .n{color:var(--err);font-weight:700}
+.save{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 0;z-index:15}
+.save .w{display:flex;gap:12px;align-items:center}
+.res{font-size:1.05rem;font-weight:600;color:var(--navy)}
+@media (max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.lead .ctl{grid-template-columns:1fr 1fr}.funnel .r{grid-template-columns:1fr 50px;}.funnel .r .bar,.funnel .r .drop{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><b>Joseph Voyages</b><span>ניהול אתר דיסנילנד</span><button type="button" id="logout" hidden>יציאה</button></div></div>
+<main class="w">
+
+ <section id="login" class="card" style="max-width:420px;margin:40px auto">
+  <h2>כניסה לניהול</h2>
+  <p class="sub">הסיסמה היא הערך של ADMIN_PASSWORD שהוגדר ב Vercel.</p>
+  <form id="lf"><label class="l" for="pw">סיסמה</label><input type="password" id="pw" autocomplete="current-password" required>
+   <p class="msg e" id="lerr" hidden style="margin-top:10px"></p>
+   <button class="btn p" style="margin-top:12px;width:100%">כניסה</button></form>
+ </section>
+
+ <section id="app" hidden>
+  <div class="msg e" id="nostore" hidden>האחסון עדיין לא מחובר, ולכן הלידים והנתונים לא נשמרים כאן. בלשונית "חיבורים" מוסבר איך לחבר אותו.</div>
+  <nav class="tabs" role="tablist">
+   <button type="button" role="tab" data-t="leads" aria-selected="true">לידים</button>
+   <button type="button" role="tab" data-t="stats" aria-selected="false">נתונים והמרות</button>
+   <button type="button" role="tab" data-t="status" aria-selected="false">חיבורים</button>
+  </nav>
+
+  <div id="t-leads">
+   <div class="card">
+    <div class="row">
+     <select id="fScore" style="width:auto"><option value="">כל הדירוגים</option><option value="hot">ליד חם</option><option value="warm">ליד פושר</option><option value="cold">ליד קר</option></select>
+     <select id="fStatus" style="width:auto"><option value="">כל הסטטוסים</option></select>
+     <input type="text" id="fText" placeholder="חיפוש לפי שם או טלפון" style="max-width:240px">
+     <button type="button" class="btn sm" id="reload">רענון</button>
+     <button type="button" class="btn sm" id="csv">ייצוא לאקסל (CSV)</button>
+     <span class="note" id="lcount" style="margin-inline-start:auto"></span>
+    </div>
+    <p class="note" style="margin-top:10px">דירוג: <b>חם</b> רוצה להזמין בשבועיים הקרובים, ומחפש חופשה יוקרתית או שילוב של יוקרה ותמורה. <b>פושר</b> רוצה להזמין במהלך החודש, או בקרוב אבל מחפש את המשתלם ביותר. <b>קר</b> רק בודק אפשרויות, או מחפש את המשתלם ביותר בלי תוכנית קרובה. האות הראשונה במספר הפנייה מסמנת את הדירוג גם בהודעות הוואטסאפ: H חם, W פושר, C קר.</p>
+   </div>
+   <div id="leads"></div>
+  </div>
+
+  <div id="t-stats" hidden>
+   <div class="card">
+    <div class="row"><h2 style="margin:0">משפך ההמרה</h2><select id="sDays" style="width:auto;margin-inline-start:auto"><option value="7">7 ימים אחרונים</option><option value="30" selected>30 ימים אחרונים</option><option value="90">90 ימים אחרונים</option></select></div>
+    <p class="sub" style="margin-top:6px">ספירה אנונימית, פעם אחת לכל ביקור. "נטישה" היא מי שהגיע לשלב ולא המשיך לשלב הבא.</p>
+    <div class="funnel" id="funnel"></div>
+   </div>
+  </div>
+
+  <div id="t-status" hidden>
+   <div class="card">
+    <h2>חיבורים</h2><p class="sub">כל ההגדרות נקבעות ב Vercel: הפרויקט ← Settings ← Environment Variables. אחרי שינוי צריך לפרסם מחדש (deploy.bat).</p>
+    <ul class="st" id="st"></ul>
+   </div>
+  </div>
+ </section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let KEY='';try{KEY=sessionStorage.getItem('jv_admin')||''}catch(e){}
+let CAT=null,ST=null,LEADS=[];
+
+async function api(op,method='GET',body,extra=''){
+ const r=await fetch(`/api/admin?op=${op}${extra}`,{method,headers:{'x-admin-key':KEY,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+ let j={};try{j=await r.json()}catch(e){}
+ if(r.status===401){logout('הסיסמה לא נכונה.');throw new Error('auth')}
+ if(r.status===429){logout('יותר מדי ניסיונות. נסו שוב בעוד רבע שעה.');throw new Error('rl')}
+ j._status=r.status;return j}
+function logout(m){KEY='';try{sessionStorage.removeItem('jv_admin')}catch(e){}$('#app').hidden=true;$('#login').hidden=false;$('#logout').hidden=true;
+ if(m){$('#lerr').textContent=m;$('#lerr').hidden=false}}
+$('#logout').addEventListener('click',()=>logout());
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();KEY=$('#pw').value;$('#lerr').hidden=true;
+ try{const s=await api('status');if(s._status===503&&s.reason==='no_password'){$('#lerr').textContent='עדיין לא הוגדרה סיסמת ניהול. יש להוסיף ב Vercel משתנה בשם ADMIN_PASSWORD ולפרסם מחדש.';$('#lerr').hidden=false;return}
+  if(!s.ok)return;try{sessionStorage.setItem('jv_admin',KEY)}catch(e){}start(s)}catch(err){}});
+
+async function start(s){ST=s;$('#login').hidden=true;$('#app').hidden=false;$('#logout').hidden=false;$('#nostore').hidden=!!s.storage;
+ CAT=await api('catalog');
+ $('#fStatus').innerHTML='<option value="">כל הסטטוסים</option>'+Object.entries(CAT.statuses).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+ renderStatus();tab('leads');loadLeads()}
+
+/* tabs */
+function tab(t){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));['leads','stats','status'].forEach(x=>$('#t-'+x).hidden=x!==t);
+ if(t==='stats')loadStats()}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.t)));
+
+/* ---------- leads ---------- */
+const SC={hot:['b-hot','🔥 ליד חם'],warm:['b-warm','🌤️ ליד פושר'],cold:['b-cold','❄️ ליד קר']};
+const money=(n,c)=>`${c||''}${Number(n).toLocaleString('en-US')}`;
+const ageTxt=a=>a===0?'פחות משנה':a===1?'שנה':a+' שנים';
+const dd=s=>{if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('he-IL',{day:'numeric',month:'short',year:'numeric'})};
+function when(L){if(L.dateMode==='month'){const[y,m]=L.month.split('-').map(Number);return'גמיש, '+new Date(y,m-1,1).toLocaleDateString('he-IL',{month:'long',year:'numeric'})}
+ if(L.dateMode==='range')return`גמיש, ${dd(L.from)} עד ${dd(L.to)}`;return dd(L.arrival)}
+const CUR=()=>({ILS:'₪',EUR:'€',USD:'$'}[CAT&&CAT.currency]||'₪');
+async function loadLeads(){if(!ST.storage){$('#leads').innerHTML='<div class="card note">כשהאחסון יחובר, כל הלידים מהאתר יופיעו כאן.</div>';return}
+ const j=await api('leads');LEADS=j.leads||[];drawLeads()}
+function drawLeads(){const fs=$('#fScore').value,ft=$('#fStatus').value,q=$('#fText').value.trim();
+ const list=LEADS.filter(L=>(!fs||L.score===fs)&&(!ft||L.status===ft)&&(!q||L.name.includes(q)||L.phone.replace(/\D/g,'').includes(q.replace(/\D/g,'')||'§')));
+ $('#lcount').textContent=`${list.length} לידים`;
+ $('#leads').innerHTML=list.length?list.map(L=>{const s=SC[L.score]||SC.cold;const wa=`https://wa.me/${(L.phone||'').replace(/\D/g,'').replace(/^0/,'972')}`;
+  return`<article class="lead" data-id="${esc(L.id)}"><header><span class="badge ${s[0]}">${s[1]}</span><b>${esc(L.name)}</b><a href="${wa}" target="_blank" rel="noopener" dir="ltr">${esc(L.phone)}</a>${L.email?`<span dir="ltr">${esc(L.email)}</span>`:''}<time>${new Date(L.createdAt).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}</time></header>
+  <div class="kv"><div><span>מועד:</span> ${esc(when(L))}</div><div><span>לילות:</span> ${L.nights}</div><div><span>הרכב:</span> ${L.adults} מבוגרים${L.childAges.length?`, ילדים: ${L.childAges.map(ageTxt).join(', ')}`:''}</div>
+  <div><span>מלון:</span> ${esc(L.hotel)}</div><div><span>חדר:</span> ${esc(L.roomLabel||'')}</div><div><span>תוספות:</span> ${esc(L.extras.join(', ')||'אין')}</div>
+  <div><span>סגנון החופשה:</span> ${esc(CAT.styles[L.style]||'')}</div><div><span>מתי להזמין:</span> ${esc(CAT.intents[L.intent]||'')}</div><div><span>מספר פנייה:</span> ${esc(L.ref||'')}</div>
+  <div><span>חזרה ב:</span> ${esc(L.contactPref)}</div>${L.notes?`<div style="grid-column:1/-1"><span>בקשה מיוחדת:</span> ${esc(L.notes)}</div>`:''}${L.utm&&Object.keys(L.utm).length?`<div style="grid-column:1/-1"><span>מקור:</span> <span dir="ltr">${esc(Object.entries(L.utm).map(([k,v])=>k+'='+v).join(' · '))}</span></div>`:''}</div>
+  <div class="ctl"><select data-f="status">${Object.entries(CAT.statuses).map(([k,v])=>`<option value="${k}"${L.status===k?' selected':''}>${v}</option>`).join('')}</select>
+   <input type="number" data-f="value" placeholder="סכום העסקה" value="${L.dealValue??''}" ${L.status==='won'?'':'hidden'}>
+   <textarea data-f="note" rows="1" placeholder="הערה פנימית">${esc(L.agentNote||'')}</textarea>
+   <div class="row"><button type="button" class="btn sm p" data-a="save">שמירה</button><button type="button" class="btn sm d" data-a="del">מחיקה</button></div></div></article>`}).join(''):'<div class="card note">אין לידים להצגה.</div>'}
+['#fScore','#fStatus'].forEach(s=>$(s).addEventListener('change',drawLeads));$('#fText').addEventListener('input',drawLeads);$('#reload').addEventListener('click',loadLeads);
+$('#leads').addEventListener('change',e=>{if(e.target.dataset.f==='status'){const v=e.target.closest('.lead').querySelector('[data-f=value]');v.hidden=e.target.value!=='won'}});
+$('#leads').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const el=b.closest('.lead'),id=el.dataset.id;
+ if(b.dataset.a==='del'){if(!confirm('למחוק את הליד לצמיתות? אי אפשר לשחזר אותו.'))return;await api('lead','DELETE',null,'&id='+encodeURIComponent(id));LEADS=LEADS.filter(L=>L.id!==id);drawLeads();return}
+ const status=el.querySelector('[data-f=status]').value,value=el.querySelector('[data-f=value]').value,note=el.querySelector('[data-f=note]').value;
+ b.textContent='שומר…';const j=await api('lead','POST',{id,status,value,note});if(j.ok){LEADS=LEADS.map(L=>L.id===id?j.lead:L);b.textContent='נשמר'}else b.textContent='שגיאה';setTimeout(()=>{b.textContent='שמירה'},1500)});
+$('#csv').addEventListener('click',()=>{const H=['תאריך','מספר פנייה','דירוג','סטטוס','שם','טלפון','אימייל','חזרה ב','מועד','לילות','מבוגרים','גילאי ילדים','מלון','חדר','תוספות','סגנון החופשה','מתי להזמין','בקשה מיוחדת','סכום עסקה','הערה','מקור'];
+ const rows=LEADS.map(L=>[L.createdAt,L.ref||'',(SC[L.score]||[])[1],CAT.statuses[L.status],L.name,L.phone,L.email,L.contactPref,when(L),L.nights,L.adults,L.childAges.join(' / '),L.hotel,L.roomLabel,L.extras.join(' / '),CAT.styles[L.style]||'',CAT.intents[L.intent],L.notes,L.dealValue??'',L.agentNote||'',Object.entries(L.utm||{}).map(([k,v])=>k+'='+v).join(' ')]);
+ const csv='﻿'+[H,...rows].map(r=>r.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`leads-${new Date().toISOString().slice(0,10)}.csv`;a.click()});
+
+/* ---------- stats ---------- */
+const STEPS=['תאריכים','נוסעים','חדר','תוספות','סגנון החופשה','מועד ההזמנה','פרטים'];
+async function loadStats(){if(!ST.storage){$('#funnel').innerHTML='<p class="note">הנתונים נאספים כשהאחסון מחובר.</p>';return}
+ const j=await api('stats','GET',null,'&days='+$('#sDays').value);const t=j.total||{},v=t.visit||0;
+ const won=LEADS.filter(L=>L.status==='won'),val=won.reduce((a,L)=>a+(Number(L.dealValue)||0),0);
+ const R=(label,n,base,drop)=>`<div class="r"><span>${label}</span><b>${n||0}</b><span class="bar"><i style="width:${base?Math.min(100,Math.round((n||0)/base*100)):0}%"></i></span><span class="${drop?'drop':'note'}">${drop?drop:base?Math.round((n||0)/base*100)+'% מהכניסות':''}</span></div>`;
+ let h=R('כניסות לאתר',v,v)+R('התחילו למלא את הטופס',t.form_start,v);
+ h+='<div class="h">שלבים ונטישה</div>';
+ for(let i=1;i<=7;i++){const n=t['step_'+i]||0,next=i<7?(t['step_'+(i+1)]||0):(t.lead||0);h+=R(`הגיעו לשלב ${i}: ${STEPS[i-1]}`,n,v,n?`נטשו כאן: ${Math.max(0,n-next)} (${Math.round(Math.max(0,n-next)/n*100)}%)`:'')}
+ h+='<div class="h">השאלון</div>'+R('חוויה יוקרתית מלאה',t.style_premium,v)+R('שילוב של יוקרה ותמורה',t.style_balanced,v)+R('המשתלם ביותר',t.style_value,v)
+  +R('מזמינים בימים הקרובים',t.intent_days,v)+R('מזמינים בשבועיים הקרובים',t.intent_two_weeks,v)+R('מזמינים במהלך החודש',t.intent_month,v)+R('רק בודקים אפשרויות',t.intent_browsing,v);
+ h+='<div class="h">לידים ועסקאות</div>'+R('לידים שנשלחו',t.lead,v)+R('לידים איכותיים (חם ופושר)',t.qualified,v)+R('🔥 חמים',t.lead_hot,v)+R('🌤️ פושרים',t.lead_warm,v)+R('❄️ קרים',t.lead_cold,v)+R('עסקאות שנסגרו',t.deal_closed,v);
+ h+=`<p class="note" style="margin-top:10px">שווי העסקאות שסומנו כסגורות (מכל הזמנים): <b>${money(val,CUR())}</b></p>`;
+ $('#funnel').innerHTML=h}
+$('#sDays').addEventListener('change',loadStats);
+
+/* ---------- status ---------- */
+function renderStatus(){const Y='<span class="y">מחובר</span>',N='<span class="n">לא מחובר</span>';
+ $('#st').innerHTML=[[ST.storage,'אחסון לידים ונתונים','ב Vercel: Storage ← Upstash for Redis ← Connect לפרויקט. המשתנים KV_REST_API_URL ו KV_REST_API_TOKEN מתווספים לבד.'],
+  [true,'סיסמת ניהול','ADMIN_PASSWORD'],[ST.whatsapp,'הודעת וואטסאפ אוטומטית על כל ליד','CALLMEBOT_APIKEY. בלי זה, הלקוח שולח את הפרטים בוואטסאפ שלו.'],
+  [!!ST.pixel,'Meta Pixel','META_PIXEL_ID (מזהה הפיקסל מ Events Manager)'],[ST.capi,'Meta Conversions API','META_CAPI_TOKEN (נוצר ב Events Manager ← Settings ← Conversions API). לבדיקה אפשר להוסיף META_TEST_EVENT_CODE.']]
+  .map(([ok,t,d])=>`<li>${ok?Y:N}<div><b>${t}</b><div class="note">${d}</div></div></li>`).join('')}
+
+if(KEY)api('status').then(s=>{if(s.ok)start(s)}).catch(()=>{});
+}
+</script>
+</body>
+</html>

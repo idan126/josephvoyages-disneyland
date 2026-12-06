@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1430">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>מדיניות פרטיות | Joseph Voyages</title>
+<style>
+:root{--navy:#13245a;--ink:#141a33;--mute:#5f657c;--line:#e8e1d2;--gold:#c8a35a;--lo:#94702f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Assistant','Arial Hebrew',Arial,sans-serif;background:#faf7f1;color:var(--ink);line-height:1.7;font-size:17px}
+header{background:#0b1636;color:#fff;padding:22px 0}
+.w{width:min(760px,100% - 40px);margin-inline:auto}
+header a{color:#f0dba3;text-decoration:none;font-weight:600}
+main{padding:44px 0 70px}
+h1{font-weight:400;font-size:2rem;color:var(--navy);margin-bottom:6px}
+h2{font-size:1.15rem;color:var(--navy);margin:30px 0 8px}
+p,li{color:#2a2f45}ul{padding-inline-start:22px}
+.d{color:var(--mute);font-size:.92rem}
+button{margin-top:12px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--gold);background:#fff;font:inherit;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="/">Joseph Voyages · חזרה לאתר</a></div></header>
+<main class="w">
+ <h1>מדיניות פרטיות</h1>
+ <p class="d">עודכן לאחרונה: דצמבר 2026</p>
+
+ <h2>מה אנחנו אוספים בטופס</h2>
+ <p>פרטי החופשה שבחרתם (תאריכים, לילות, הרכב וגילאי הילדים, מלון, חדר ותוספות), את התשובות לשאלון הקצר (סוג החופשה ומתי תרצו להזמין), ואת פרטי הקשר שמסרתם: שם, טלפון ואימייל אם בחרתם למסור אותו.</p>
+
+ <h2>למה אנחנו משתמשים בהם</h2>
+ <ul>
+  <li>כדי להכין עבורכם הצעה אישית ולחזור אליכם בוואטסאפ או במייל, לפי בחירתכם.</li>
+  <li>הפרטים נשמרים במערכת ניהול הלידים של Joseph Voyages, ונשלחים לצוות שלנו בוואטסאפ.</li>
+  <li>אנחנו לא מוכרים את הפרטים שלכם ולא מעבירים אותם לגורם אחר לשיווק.</li>
+ </ul>
+
+ <h2>מדידה ועוגיות</h2>
+ <p>האתר סופר באופן אנונימי ומצטבר כמה מבקרים הגיעו לכל שלב בטופס, בלי עוגיות ובלי פרטים מזהים.</p>
+ <p>רק אם תאשרו, האתר מפעיל גם את Meta Pixel ואת Conversions API של Meta, כדי למדוד אילו פרסומים מביאים אלינו פניות. במקרה כזה, טלפון ואימייל נשלחים אל Meta רק בצורה מוצפנת חד כיוונית (hash), ולא כטקסט קריא.</p>
+ <button type="button" id="reset">שינוי הבחירה שלי לגבי מדידה</button>
+
+ <h2>הזכויות שלכם</h2>
+ <p>אפשר לבקש לראות, לתקן או למחוק את הפרטים שמסרתם, בפנייה אלינו בוואטסאפ למספר 050 9292 544.</p>
+</main>
+<script>
+document.getElementById('reset').addEventListener('click',e=>{try{localStorage.removeItem('jv_consent')}catch(_){}
+ e.target.textContent='הבחירה אופסה. בכניסה הבאה לאתר נשאל אתכם שוב.';e.target.disabled=true});
+</script>
+</body>
+</html>
