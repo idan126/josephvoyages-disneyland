@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
   };
   try {
     if (op === 'status') return U.send(res, 200, { ok: true, ...st });
-    if (op === 'catalog') return U.send(res, 200, { ok: true, hotels: C.HOTELS, rooms: Object.fromEntries(C.HOTELS.map(h => [h, C.roomsOf(h)])), extras: C.EXTRAS, intents: C.INTENTS, styles: C.STYLES, scores: C.SCORES, statuses: C.STATUSES, currency: DEAL_CURRENCY });
+    if (op === 'catalog') return U.send(res, 200, { ok: true, hotels: C.HOTELS, rooms: Object.fromEntries(C.HOTELS.map(h => [h, C.roomsOf(h)])), extras: C.EXTRAS, intents: C.INTENTS, flights: C.FLIGHTS, styles: C.STYLES, scores: C.SCORES, statuses: C.STATUSES, currency: DEAL_CURRENCY });
     if (!store.enabled()) return U.send(res, 503, { ok: false, reason: 'no_storage', ...st });
 
     if (op === 'leads' && req.method === 'GET') return U.send(res, 200, { ok: true, leads: await leads(Math.min(1000, Number(req.query.limit) || 300)) });

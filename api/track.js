@@ -1,7 +1,7 @@
 // First party funnel counters (no personal data) plus optional Meta Conversions API forwarding.
 const { body, clean, ipOf, limited, count, capi, metaOn, userData, send } = require('./_lib/util');
 
-const ALLOWED = /^(visit|form_start|step_[1-7]|style_(premium|balanced|value)|intent_(days|two_weeks|month|browsing))$/;
+const ALLOWED = /^(visit|form_start|step_[1-7]|style_(premium|balanced|value)|flights_(yes|no))$/;
 const TO_META = { visit: 'PageView', form_start: 'QuoteStart', step_5: 'ViewContent' };
 
 module.exports = async (req, res) => {

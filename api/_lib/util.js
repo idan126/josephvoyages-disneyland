@@ -98,14 +98,13 @@ async function discord(payload) {
 }
 
 // Lead quality from the questionnaire:
-//   hot:  wants to book within two weeks and is after a luxury or balanced stay
-//   warm: wants to book this month, or soon but is after the best value
-//   cold: only exploring, or after the best value with no near plan
-function scoreOf(style, intent) {
-  if (intent === 'browsing') return 'cold';
-  const soon = intent === 'days' || intent === 'two_weeks';
-  if (style === 'value') return soon ? 'warm' : 'cold';
-  return soon ? 'hot' : 'warm';
+//   hot:  exact dates, and after a luxury or balanced stay
+//   warm: flexible dates with luxury or balance, or exact dates with the best value
+//   cold: flexible dates and after the best value
+function scoreOf(style, dateMode) {
+  const set = dateMode === 'exact';
+  if (style === 'value') return set ? 'warm' : 'cold';
+  return set ? 'hot' : 'warm';
 }
 
 function send(res, code, obj) { res.setHeader('Cache-Control', 'no-store'); return res.status(code).json(obj); }

@@ -2,7 +2,7 @@
 // sends it to the agency's WhatsApp (when CallMeBot is set up) and reports it to Meta (when the visitor agreed).
 const crypto = require('crypto');
 const store = require('./_lib/store');
-const { roomLabel, INTENTS, STYLES, SCORES, UNDECIDED } = require('./_lib/catalog');
+const { roomLabel, FLIGHTS, STYLES, SCORES, UNDECIDED } = require('./_lib/catalog');
 const U = require('./_lib/util');
 
 const ageTxt = a => (a === 0 ? 'פחות משנה' : a === 1 ? 'שנה' : `${a} שנים`);
@@ -19,7 +19,7 @@ function message(L) {
   const icon = { hot: '🔥', warm: '🌤️', cold: '❄️' }[L.score];
   const kids = L.childAges.length ? `${L.childAges.length} (גילאים בזמן החופשה: ${L.childAges.map(ageTxt).join(', ')})` : '0';
   const rows = [
-    ['דירוג', `${icon} ${SCORES[L.score]}`], ['מספר פנייה', L.ref], ['סגנון החופשה', STYLES[L.style]], ['מתי רוצים להזמין', INTENTS[L.intent]], null,
+    ['דירוג', `${icon} ${SCORES[L.score]}`], ['מספר פנייה', L.ref], ['סגנון החופשה', STYLES[L.style]], ['הצעה לטיסות', FLIGHTS[L.flights]], null,
     ['שם', L.name], ['טלפון', L.phone], ['אימייל', L.email], ['חזרה מועדפת', L.contactPref], null,
     ['תאריכים', datesText(L)], ['לילות', String(L.nights)], ['מבוגרים', String(L.adults)], ['ילדים', kids],
     ['מלון', L.hotel], ['חדר', L.roomLabel], ['חוויות', L.extras.join(', ')], ['בקשה מיוחדת', L.notes],
@@ -35,7 +35,7 @@ function discordPayload(L) {
   const kids = L.childAges.length ? `${L.childAges.length} (גילאים בזמן החופשה: ${L.childAges.map(ageTxt).join(', ')})` : '0';
   const f = (name, value, inline = true) => (value === '' || value === null || value === undefined ? null : { name, value: String(value).slice(0, 1024), inline });
   const fields = [
-    f('דירוג', `${icon} ${SCORES[L.score]}`), f('מספר פנייה', L.ref), f('מתי רוצים להזמין', INTENTS[L.intent]),
+    f('דירוג', `${icon} ${SCORES[L.score]}`), f('מספר פנייה', L.ref), f('הצעה לטיסות', FLIGHTS[L.flights]),
     f('סגנון החופשה', STYLES[L.style], false),
     f('שם', L.name), f('טלפון', `${L.phone}\nhttps://wa.me/${U.normPhone(L.phone)}`), f('חזרה מועדפת', L.contactPref), f('אימייל', L.email),
     f('תאריכים', datesText(L), false),
@@ -46,7 +46,7 @@ function discordPayload(L) {
   ].filter(Boolean);
   return {
     username: 'Joseph Voyages | לידים',
-    content: `${icon} ${SCORES[L.score]}: ${L.name}, ${INTENTS[L.intent]}`.slice(0, 1900),
+    content: `${icon} ${SCORES[L.score]}: ${L.name}${L.flights === 'yes' ? ', כולל טיסות' : ''}`.slice(0, 1900),
     allowed_mentions: { parse: [] },
     embeds: [{ title: 'ליד חדש מהאתר | Disneyland Paris', color: { hot: 0xe4572e, warm: 0xe0a526, cold: 0x4a7bd0 }[L.score], fields, footer: { text: `מספר פנייה ${L.ref}` }, timestamp: L.createdAt }],
   };
@@ -66,7 +66,7 @@ module.exports = async (req, res) => {
     nights: Math.round(Number(b.nights)), adults: Math.round(Number(b.adults)),
     childAges: (Array.isArray(b.child_ages) ? b.child_ages : []).map(Number).filter(a => a >= 0 && a <= 17).slice(0, 10),
     hotel: U.clean(b.hotel, 80), room: U.clean(b.room, 30), extras: (Array.isArray(b.extras) ? b.extras : []).map(x => U.clean(x, 60)).filter(Boolean).slice(0, 10),
-    notes: U.clean(b.notes, 600), intent: Object.keys(INTENTS).includes(b.intent) ? b.intent : null, style: Object.keys(STYLES).includes(b.style) ? b.style : null,
+    notes: U.clean(b.notes, 600), flights: Object.keys(FLIGHTS).includes(b.flights) ? b.flights : null, style: Object.keys(STYLES).includes(b.style) ? b.style : null,
   };
   const bad = [];
   if (L.name.length < 2) bad.push('full_name');
@@ -76,12 +76,12 @@ module.exports = async (req, res) => {
   if (L.dateMode === 'exact' && !/^\d{4}-\d{2}-\d{2}$/.test(L.arrival)) bad.push('arrival');
   if (L.dateMode === 'month' && !/^\d{4}-\d{2}$/.test(L.month)) bad.push('month');
   if (L.dateMode === 'range' && !(/^\d{4}-\d{2}-\d{2}$/.test(L.from) && /^\d{4}-\d{2}-\d{2}$/.test(L.to))) bad.push('range');
-  if (!L.intent) bad.push('intent');
+  if (!L.flights) bad.push('flights');
   if (!L.style) bad.push('style');
   if (!L.hotel) bad.push('hotel');
   if (bad.length) return U.send(res, 400, { ok: false, reason: 'invalid', fields: bad });
 
-  L.score = U.scoreOf(L.style, L.intent);
+  L.score = U.scoreOf(L.style, L.dateMode);
   const letter = { hot: 'H', warm: 'W', cold: 'C' }[L.score];
   L.ref = /^[HWC]\d{4}$/.test(String(b.ref)) && String(b.ref)[0] === letter ? String(b.ref) : letter + String(crypto.randomInt(1000, 10000));
   L.roomLabel = L.hotel === UNDECIDED ? '' : roomLabel(L.hotel, L.room);

@@ -97,7 +97,7 @@ th{font-weight:600;color:var(--mute);font-size:.8rem}
      <button type="button" class="btn sm" id="csv">ייצוא לאקסל (CSV)</button>
      <span class="note" id="lcount" style="margin-inline-start:auto"></span>
     </div>
-    <p class="note" style="margin-top:10px">דירוג: <b>חם</b> רוצה להזמין בשבועיים הקרובים, ומחפש חופשה יוקרתית או שילוב של יוקרה ותמורה. <b>פושר</b> רוצה להזמין במהלך החודש, או בקרוב אבל מחפש את המשתלם ביותר. <b>קר</b> רק בודק אפשרויות, או מחפש את המשתלם ביותר בלי תוכנית קרובה. האות הראשונה במספר הפנייה מסמנת את הדירוג גם בהודעות הוואטסאפ: H חם, W פושר, C קר.</p>
+    <p class="note" style="margin-top:10px">דירוג: <b>חם</b> בחר תאריכים מדויקים, ומחפש חופשה יוקרתית או שילוב של יוקרה ותמורה. <b>פושר</b> בתאריכים גמישים עם יוקרה או שילוב, או בתאריכים מדויקים ומחפש את המשתלם ביותר. <b>קר</b> בתאריכים גמישים ומחפש את המשתלם ביותר. האות הראשונה במספר הפנייה מסמנת את הדירוג גם בהודעות הוואטסאפ: H חם, W פושר, C קר.</p>
    </div>
    <div id="leads"></div>
   </div>
@@ -165,7 +165,7 @@ function drawLeads(){const fs=$('#fScore').value,ft=$('#fStatus').value,q=$('#fT
   return`<article class="lead" data-id="${esc(L.id)}"><header><span class="badge ${s[0]}">${s[1]}</span><b>${esc(L.name)}</b><a href="${wa}" target="_blank" rel="noopener" dir="ltr">${esc(L.phone)}</a>${L.email?`<span dir="ltr">${esc(L.email)}</span>`:''}<time>${new Date(L.createdAt).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}</time></header>
   <div class="kv"><div><span>מועד:</span> ${esc(when(L))}</div><div><span>לילות:</span> ${L.nights}</div><div><span>הרכב:</span> ${L.adults} מבוגרים${L.childAges.length?`, ילדים: ${L.childAges.map(ageTxt).join(', ')}`:''}</div>
   <div><span>מלון:</span> ${esc(L.hotel)}</div><div><span>חדר:</span> ${esc(L.roomLabel||'')}</div><div><span>תוספות:</span> ${esc(L.extras.join(', ')||'אין')}</div>
-  <div><span>סגנון החופשה:</span> ${esc(CAT.styles[L.style]||'')}</div><div><span>מתי להזמין:</span> ${esc(CAT.intents[L.intent]||'')}</div><div><span>מספר פנייה:</span> ${esc(L.ref||'')}</div>
+  <div><span>סגנון החופשה:</span> ${esc(CAT.styles[L.style]||'')}</div>${L.flights?`<div><span>הצעה לטיסות:</span> ${esc(CAT.flights[L.flights]||'')}</div>`:''}${L.intent?`<div><span>מתי להזמין:</span> ${esc(CAT.intents[L.intent]||'')}</div>`:''}<div><span>מספר פנייה:</span> ${esc(L.ref||'')}</div>
   <div><span>חזרה ב:</span> ${esc(L.contactPref)}</div>${L.notes?`<div style="grid-column:1/-1"><span>בקשה מיוחדת:</span> ${esc(L.notes)}</div>`:''}${L.utm&&Object.keys(L.utm).length?`<div style="grid-column:1/-1"><span>מקור:</span> <span dir="ltr">${esc(Object.entries(L.utm).map(([k,v])=>k+'='+v).join(' · '))}</span></div>`:''}</div>
   <div class="ctl"><select data-f="status">${Object.entries(CAT.statuses).map(([k,v])=>`<option value="${k}"${L.status===k?' selected':''}>${v}</option>`).join('')}</select>
    <input type="number" data-f="value" placeholder="סכום העסקה" value="${L.dealValue??''}" ${L.status==='won'?'':'hidden'}>
@@ -177,13 +177,13 @@ $('#leads').addEventListener('click',async e=>{const b=e.target.closest('[data-a
  if(b.dataset.a==='del'){if(!confirm('למחוק את הליד לצמיתות? אי אפשר לשחזר אותו.'))return;await api('lead','DELETE',null,'&id='+encodeURIComponent(id));LEADS=LEADS.filter(L=>L.id!==id);drawLeads();return}
  const status=el.querySelector('[data-f=status]').value,value=el.querySelector('[data-f=value]').value,note=el.querySelector('[data-f=note]').value;
  b.textContent='שומר…';const j=await api('lead','POST',{id,status,value,note});if(j.ok){LEADS=LEADS.map(L=>L.id===id?j.lead:L);b.textContent='נשמר'}else b.textContent='שגיאה';setTimeout(()=>{b.textContent='שמירה'},1500)});
-$('#csv').addEventListener('click',()=>{const H=['תאריך','מספר פנייה','דירוג','סטטוס','שם','טלפון','אימייל','חזרה ב','מועד','לילות','מבוגרים','גילאי ילדים','מלון','חדר','תוספות','סגנון החופשה','מתי להזמין','בקשה מיוחדת','סכום עסקה','הערה','מקור'];
- const rows=LEADS.map(L=>[L.createdAt,L.ref||'',(SC[L.score]||[])[1],CAT.statuses[L.status],L.name,L.phone,L.email,L.contactPref,when(L),L.nights,L.adults,L.childAges.join(' / '),L.hotel,L.roomLabel,L.extras.join(' / '),CAT.styles[L.style]||'',CAT.intents[L.intent],L.notes,L.dealValue??'',L.agentNote||'',Object.entries(L.utm||{}).map(([k,v])=>k+'='+v).join(' ')]);
+$('#csv').addEventListener('click',()=>{const H=['תאריך','מספר פנייה','דירוג','סטטוס','שם','טלפון','אימייל','חזרה ב','מועד','לילות','מבוגרים','גילאי ילדים','מלון','חדר','תוספות','סגנון החופשה','הצעה לטיסות','בקשה מיוחדת','סכום עסקה','הערה','מקור'];
+ const rows=LEADS.map(L=>[L.createdAt,L.ref||'',(SC[L.score]||[])[1],CAT.statuses[L.status],L.name,L.phone,L.email,L.contactPref,when(L),L.nights,L.adults,L.childAges.join(' / '),L.hotel,L.roomLabel,L.extras.join(' / '),CAT.styles[L.style]||'',(CAT.flights||{})[L.flights]||'',L.notes,L.dealValue??'',L.agentNote||'',Object.entries(L.utm||{}).map(([k,v])=>k+'='+v).join(' ')]);
  const csv='﻿'+[H,...rows].map(r=>r.map(x=>`"${String(x??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`leads-${new Date().toISOString().slice(0,10)}.csv`;a.click()});
 
 /* ---------- stats ---------- */
-const STEPS=['תאריכים','נוסעים','חדר','תוספות','סגנון החופשה','מועד ההזמנה','פרטים'];
+const STEPS=['תאריכים','נוסעים','חדר','תוספות','סגנון החופשה','טיסות','פרטים'];
 async function loadStats(){if(!ST.storage){$('#funnel').innerHTML='<p class="note">הנתונים נאספים כשהאחסון מחובר.</p>';return}
  const j=await api('stats','GET',null,'&days='+$('#sDays').value);const t=j.total||{},v=t.visit||0;
  const won=LEADS.filter(L=>L.status==='won'),val=won.reduce((a,L)=>a+(Number(L.dealValue)||0),0);
@@ -192,7 +192,7 @@ async function loadStats(){if(!ST.storage){$('#funnel').innerHTML='<p class="not
  h+='<div class="h">שלבים ונטישה</div>';
  for(let i=1;i<=7;i++){const n=t['step_'+i]||0,next=i<7?(t['step_'+(i+1)]||0):(t.lead||0);h+=R(`הגיעו לשלב ${i}: ${STEPS[i-1]}`,n,v,n?`נטשו כאן: ${Math.max(0,n-next)} (${Math.round(Math.max(0,n-next)/n*100)}%)`:'')}
  h+='<div class="h">השאלון</div>'+R('חוויה יוקרתית מלאה',t.style_premium,v)+R('שילוב של יוקרה ותמורה',t.style_balanced,v)+R('המשתלם ביותר',t.style_value,v)
-  +R('מזמינים בימים הקרובים',t.intent_days,v)+R('מזמינים בשבועיים הקרובים',t.intent_two_weeks,v)+R('מזמינים במהלך החודש',t.intent_month,v)+R('רק בודקים אפשרויות',t.intent_browsing,v);
+  +R('רוצים הצעה לטיסות',t.flights_yes,v)+R('רק מלון וחוויות',t.flights_no,v);
  h+='<div class="h">לידים ועסקאות</div>'+R('לידים שנשלחו',t.lead,v)+R('לידים איכותיים (חם ופושר)',t.qualified,v)+R('🔥 חמים',t.lead_hot,v)+R('🌤️ פושרים',t.lead_warm,v)+R('❄️ קרים',t.lead_cold,v)+R('עסקאות שנסגרו',t.deal_closed,v);
  h+=`<p class="note" style="margin-top:10px">שווי העסקאות שסומנו כסגורות (מכל הזמנים): <b>${money(val,CUR())}</b></p>`;
  $('#funnel').innerHTML=h}

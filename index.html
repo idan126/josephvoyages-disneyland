@@ -236,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:
 footer a{color:rgba(240,219,163,.85);text-decoration:none;direction:ltr}
 .fab{display:none}
 
-/* ---------- upgraded flow: 7 steps, estimate, intent ---------- */
+/* ---------- 7 step flow ---------- */
 .prog{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .prog button{height:18px;padding:0}
 .prog button::before{inset:7px 0 auto;height:4px}
@@ -362,7 +362,7 @@ body.has-consent .fab{display:none!important}
      <li><button type="button" disabled><span class="sr">שלב 3: חדר</span></button></li>
      <li><button type="button" disabled><span class="sr">שלב 4: תוספות</span></button></li>
      <li><button type="button" disabled><span class="sr">שלב 5: סגנון החופשה</span></button></li>
-     <li><button type="button" disabled><span class="sr">שלב 6: מועד ההזמנה</span></button></li>
+     <li><button type="button" disabled><span class="sr">שלב 6: טיסות</span></button></li>
      <li><button type="button" disabled><span class="sr">שלב 7: פרטים</span></button></li>
     </ol>
     <p class="trip" id="trip" hidden></p>
@@ -428,7 +428,6 @@ body.has-consent .fab{display:none!important}
        <label class="chip"><input type="checkbox" name="extras" value="Royal Banquet"><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span>מסעדת Royal Banquet</label>
        <label class="chip"><input type="checkbox" name="extras" value="מדריך VIP אישי"><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span>מדריך VIP אישי</label>
        <label class="chip"><input type="checkbox" name="extras" value="ספא Clarins"><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span>ספא Clarins</label>
-       <label class="chip"><input type="checkbox" name="extras" value="טיסות"><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span>גם טיסות</label>
       </div>
       <div class="f"><label class="lbl" for="notes">בקשה מיוחדת? <small>(לא חובה)</small></label><textarea id="notes" name="notes" rows="3" placeholder="יום הולדת, הפתעה לילדים, נגישות…"></textarea></div>
      </div>
@@ -447,15 +446,13 @@ body.has-consent .fab{display:none!important}
      </div>
 
      <div class="pane" data-step="6" role="group" aria-labelledby="q6" hidden>
-      <h2 id="q6" tabindex="-1">במידה ונמצא עבורכם חופשה מתאימה, מתי תרצו לבצע הזמנה?</h2>
-      <div class="f" role="radiogroup" aria-labelledby="q6" aria-describedby="e-intent">
-       <div class="list" id="intents">
-        <label class="opt"><input type="radio" name="intent" value="days"><b>בימים הקרובים</b><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span></label>
-        <label class="opt"><input type="radio" name="intent" value="two_weeks"><b>בשבועיים הקרובים</b><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span></label>
-        <label class="opt"><input type="radio" name="intent" value="month"><b>במהלך החודש הקרוב</b><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span></label>
-        <label class="opt"><input type="radio" name="intent" value="browsing"><b>כרגע אנחנו רק בודקים אפשרויות</b><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span></label>
+      <h2 id="q6" tabindex="-1">האם תרצו לקבל הצעה גם לטיסות?</h2>
+      <div class="f" role="radiogroup" aria-labelledby="q6" aria-describedby="e-flights">
+       <div class="list" id="flights">
+        <label class="opt"><input type="radio" name="flights" value="yes"><b>כן, אשמח להצעה לטיסות</b><small>נשלב טיסות בהצעה האישית</small><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span></label>
+        <label class="opt"><input type="radio" name="flights" value="no"><b>לא, רק מלון וחוויות</b><span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span></label>
        </div>
-       <p class="fe" id="e-intent"></p>
+       <p class="fe" id="e-flights"></p>
       </div>
      </div>
 
@@ -613,8 +610,8 @@ function consentBar(){if(!CFG.pixel||consent)return;const b=$('#consent');b.hidd
 
 /* ---------- rooms ---------- */
 const OK='<span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span>';
-const DLH=[['superior','סופיריור','החדר הקלאסי של המלון'],['superior-family','סופיריור משפחתי','מרווח, עד 5 אורחים'],['deluxe','דלוקס','כולל טרקלין Deluxe Lounge'],['deluxe-family','דלוקס משפחתי','מרווח, עם הטבות הדלוקס'],
- ['castle-club','Castle Club','טרקלין פרטי ומעלית לפארק'],['signature','סוויטת Signature','בהשראת סיפורי הנסיכות'],['recommend','תמליצו לנו','נתאים חדר להרכב המשפחה']];
+const DLH=[['classic','חדר קלאסיק','ללא החוויות'],['deluxe','חדר דלוקס','עם כל החוויות'],
+ ['deluxe-family','דלוקס משפחתי','יותר מרווח, ומגיע עם הטבות: קבלת פנים נסיכותית, כניסה לטרקלין, ארוחת בוקר עם הנסיכות ומיקי והחברים, וגם Afternoon Tea']];
 const GEN=[['standard','חדר רגיל','החדר הסטנדרטי במלון'],['family','חדר משפחתי','מרווח למשפחות'],['suite','סוויטה','בהתאם לזמינות במלון'],['recommend','תמליצו לנו','נבחר את המתאים עבורכם']];
 const rooms=()=>$('#hotel').value==='Disneyland Hotel'?DLH:GEN;
 const roomId=()=>($('input[name=room]:checked')||{}).value||'';
@@ -657,19 +654,19 @@ const childAges=()=>$$('#ages select').map(s=>s.value===''?'':ageTxt(s.value));
 const pref=()=>$('input[name=contact_pref]:checked').value;
 const party=()=>{const a=+$('#adults').value,c=+$('#children').value;return(a===1?'מבוגר אחד':a+' מבוגרים')+(c?` + ${c===1?'ילד אחד':c+' ילדים'}`:'')};
 const extras=()=>$$('input[name=extras]:checked').map(i=>i.value);
-const intentV=()=>($('input[name=intent]:checked')||{}).value||'';
-const INTENTS={days:'בימים הקרובים',two_weeks:'בשבועיים הקרובים',month:'במהלך החודש הקרוב',browsing:'כרגע אנחנו רק בודקים אפשרויות'};
+const flightsV=()=>($('input[name=flights]:checked')||{}).value||'';
+const FLIGHTS={yes:'כן, אשמח להצעה לטיסות',no:'לא, רק מלון וחוויות'};
 
 /* ---------- questionnaire ---------- */
 const selection=()=>({dateMode:mode(),arrival:$('#arrival').value,month:$('#month').value,from:$('#rangeFrom').value,to:$('#rangeTo').value,nights:nights(),
  adults:+$('#adults').value,childAges:$$('#ages select').map(s=>+s.value),hotel:$('#hotel').value,room:roomId(),extras:extras()});
 const styleV=()=>($('input[name=style]:checked')||{}).value||'';
 const STYLES={premium:'חוויה יוקרתית מלאה, בלי פשרות',balanced:'שילוב נכון של יוקרה ותמורה',value:'החבילה המשתלמת ביותר'};
-// same rule as the server: hot = booking within two weeks and after luxury or balance; warm = this month, or soon but after value; cold = exploring
-const scoreOf=(st,i)=>i==='browsing'?'cold':st==='value'?(i==='days'||i==='two_weeks'?'warm':'cold'):(i==='days'||i==='two_weeks'?'hot':'warm');
+// same rule as the server: hot = exact dates and after luxury or balance; warm = flexible dates with luxury or balance, or exact dates with best value; cold = flexible dates and best value
+const scoreOf=(st,dm)=>{const set=dm==='exact';return st==='value'?(set?'warm':'cold'):(set?'hot':'warm')};
 
 /* ---------- steps ---------- */
-const N=7,NAMES=['תאריכים','נוסעים','חדר','תוספות','סגנון החופשה','מועד ההזמנה','פרטים'];let cur=1,maxR=1;
+const N=7,NAMES=['תאריכים','נוסעים','חדר','תוספות','סגנון החופשה','טיסות','פרטים'];let cur=1,maxR=1;
 const trip=()=>{const el=$('#trip');if(cur<2||!$('#done').hidden){el.hidden=true;return}const p=[];
  if(whenTxt())p.push(whenTxt());p.push(nightsTxt());if(maxR>=2)p.push(party());if(roomId())p.push(roomLabel(roomId()));
  el.innerHTML=p.map(x=>`<span>${esc(x)}</span>`).join('');el.hidden=false};
@@ -682,10 +679,10 @@ const checks={
   const a=$('#rangeFrom').value,b=$('#rangeTo').value;
   return[[$('#rangeFrom'),'e-range',!a||!b?'בתאריכים גמישים, נא לבחור טווח תאריכים.':a<todayIso?'התאריך כבר עבר. נא לבחור תאריך עתידי.':b<a?'תאריך הסיום צריך להיות אחרי תאריך ההתחלה.':'']]},
  2:()=>$$('#ages select').map((s,i)=>[s,'e-age'+i,s.value===''?`נא לבחור את הגיל של ילד/ה ${i+1} בזמן החופשה.`:'']),
- 3:()=>[[null,'e-room',roomId()?'':'נא לבחור חדר, או "תמליצו לנו".']],
+ 3:()=>[[null,'e-room',roomId()?'':'נא לבחור סוג חדר.']],
  4:()=>[],
  5:()=>[[null,'e-style',styleV()?'':'נא לבחור את סוג החופשה.']],
- 6:()=>[[null,'e-intent',intentV()?'':'נא לבחור תשובה.']],
+ 6:()=>[[null,'e-flights',flightsV()?'':'נא לבחור תשובה.']],
  7:()=>{const em=$('#email').value.trim();return[[$('#fullName'),'e-fullName',$('#fullName').value.trim().length>1?'':'נא למלא שם מלא.'],
   [$('#phone'),'e-phone',$('#phone').value.replace(/\D/g,'').length>=9?'':'נא למלא מספר נייד תקין.'],
   [$('#email'),'e-email',pref()==='מייל'&&!em?'בחרתם לקבל את ההצעה במייל. נא למלא כתובת אימייל.':em&&!EM.test(em)?'כתובת האימייל לא נראית תקינה.':'']]}};
@@ -719,26 +716,26 @@ $('#qf').addEventListener('change',e=>{
  if(e.target.matches('[data-age]')){changed();if(e.target.hasAttribute('aria-invalid'))stepOk(2,1)}
  if(e.target.name==='extras')changed();
  if(e.target.name==='contact_pref'){$('#emailReq').textContent=pref()==='מייל'?'(חובה)':'(לא חובה)';if($('#email').hasAttribute('aria-invalid'))stepOk(7,1)}
- if(e.target.name==='intent'){setErr(null,'e-intent','');ev('intent_'+intentV());save()}
+ if(e.target.name==='flights'){setErr(null,'e-flights','');ev('flights_'+flightsV());save()}
  if(e.target.name==='style'){setErr(null,'e-style','');ev('style_'+styleV());save()}});
 $('#qf').addEventListener('input',e=>{if(e.target.matches('#fullName,#phone,#email')){saveContact();if(e.target.hasAttribute('aria-invalid'))stepOk(7,1)}if(e.target.id==='notes')save()});
 let tapAt=0,auto=0;
 const autoNext=(sel,step,next)=>{$(sel).addEventListener('pointerdown',()=>tapAt=Date.now());$(sel).addEventListener('change',()=>{clearTimeout(auto);
  if(cur===step&&Date.now()-tapAt<1500)auto=setTimeout(()=>{if(cur===step&&stepOk(step,0))go(next)},520)})};
 $('#rooms').addEventListener('change',()=>{setErr(null,'e-room','');changed()});
-autoNext('#rooms',3,4);autoNext('#styles',5,6);autoNext('#intents',6,7);
+autoNext('#rooms',3,4);autoNext('#styles',5,6);autoNext('#flights',6,7);
 
 /* ---------- saved progress (trip details on this device, contact details for this visit only) ---------- */
-function save(){if(!$('#done').hidden)return;LS.set('jv_quote',{v:3,t:Date.now(),cur,maxR,mode:$('input[name=date_mode]:checked').value,kind:$('input[name=flex_kind]:checked').value,
+function save(){if(!$('#done').hidden)return;LS.set('jv_quote',{v:4,t:Date.now(),cur,maxR,mode:$('input[name=date_mode]:checked').value,kind:$('input[name=flex_kind]:checked').value,
  arrival:$('#arrival').value,month:$('#month').value,from:$('#rangeFrom').value,to:$('#rangeTo').value,nights:nights(),adults:+$('#adults').value,children:+$('#children').value,
- ages:$$('#ages select').map(s=>s.value),hotel:$('#hotel').value,room:roomId(),extras:extras(),notes:$('#notes').value,style:styleV(),intent:intentV(),pref:pref()})}
+ ages:$$('#ages select').map(s=>s.value),hotel:$('#hotel').value,room:roomId(),extras:extras(),notes:$('#notes').value,style:styleV(),flights:flightsV(),pref:pref()})}
 function saveContact(){LS.set('jv_contact',{n:$('#fullName').value,p:$('#phone').value,e:$('#email').value},1)}
-function restore(){const s=LS.get('jv_quote');if(!s||s.v!==3||Date.now()-s.t>14*864e5)return false;
+function restore(){const s=LS.get('jv_quote');if(!s||s.v!==4||Date.now()-s.t>14*864e5)return false;
  const setR=(n,v)=>{const r=$(`input[name=${n}][value="${v}"]`);if(r)r.checked=true};
  setR('date_mode',s.mode);setR('flex_kind',s.kind);$('#arrival').value=s.arrival||'';$('#month').value=s.month||'';$('#rangeFrom').value=s.from||'';$('#rangeTo').value=s.to||'';
  setV('nights',s.nights||3,1);setV('adults',s.adults||2,1);$('#children').value=s.children||0;setV('children',s.children||0,1);ages(s.ages||[]);
  if([...$('#hotel').options].some(o=>o.value===s.hotel))$('#hotel').value=s.hotel;drawRooms(s.room);
- $$('input[name=extras]').forEach(i=>i.checked=(s.extras||[]).includes(i.value));$('#notes').value=s.notes||'';setR('style',s.style);setR('intent',s.intent);setR('contact_pref',s.pref);
+ $$('input[name=extras]').forEach(i=>i.checked=(s.extras||[]).includes(i.value));$('#notes').value=s.notes||'';setR('style',s.style);setR('flights',s.flights);setR('contact_pref',s.pref);
  const c=LS.get('jv_contact',1);if(c){$('#fullName').value=c.n||'';$('#phone').value=c.p||'';$('#email').value=c.e||''}
  $('#emailReq').textContent=pref()==='מייל'?'(חובה)':'(לא חובה)';calc();maxR=Math.min(N,s.maxR||1);
  go(Math.min(s.cur||1,N),{focus:false,fit:false});return true}
@@ -747,18 +744,18 @@ function restore(){const s=LS.get('jv_quote');if(!s||s.v!==3||Date.now()-s.t>14*
 const rows=()=>{const ca=childAges(),ex=extras();
  return[['מועד',whenTxt(true)||'לא צוין'],['לילות',String(nights())],['מבוגרים',$('#adults').value],
   ['ילדים',$('#children').value+(ca.length&&ca.every(Boolean)?` (${ca.join(', ')})`:'')],['מלון',$('#hotel').value],['חדר',roomLabel(roomId())||'לא צוין'],['חוויות',ex.join(', ')||'לא צוין'],
-  ['סגנון החופשה',STYLES[styleV()]||'לא צוין'],['מתי להזמין',INTENTS[intentV()]||'לא צוין']]};
+  ['סגנון החופשה',STYLES[styleV()]||'לא צוין'],['הצעה לטיסות',FLIGHTS[flightsV()]||'לא צוין']]};
 let REF='';
 const text=()=>{const ca=childAges();
  const L=[['שם',$('#fullName').value.trim()],['טלפון',$('#phone').value.trim()],['אימייל',$('#email').value.trim()],['חזרה מועדפת',pref()],null,
   ['מועד',whenTxt(true)],['לילות',String(nights())],['מבוגרים',$('#adults').value],['ילדים',+$('#children').value?`${$('#children').value} (גילאים בזמן החופשה: ${ca.join(', ')})`:'0'],
   ['מלון',$('#hotel').value],['חדר',roomLabel(roomId())],['חוויות',extras().join(', ')],['בקשה מיוחדת',$('#notes').value.trim()],null,
-  ['סגנון החופשה',STYLES[styleV()]||''],['מתי נרצה להזמין',INTENTS[intentV()]||''],['מספר פנייה',REF]];
+  ['סגנון החופשה',STYLES[styleV()]||''],['הצעה לטיסות',FLIGHTS[flightsV()]||''],['מספר פנייה',REF]];
  return 'היי, אשמח להצעת מחיר אישית לחופשה בדיסנילנד פריז\n\n'+L.map(r=>r?(String(r[1])!==''?`*${r[0]}:* ${r[1]}`:null):'').filter(x=>x!==null).join('\n')};
 const waUrl=()=>`https://wa.me/${AGENCY_WA}?text=${encodeURIComponent(text())}`;
 const payload=eid=>{const s=selection();return{full_name:$('#fullName').value.trim(),phone:$('#phone').value.trim(),email:$('#email').value.trim(),contact_pref:pref(),
  date_mode:s.dateMode,arrival:s.arrival,month:s.month,range_from:s.from,range_to:s.to,nights:s.nights,adults:s.adults,child_ages:s.childAges,hotel:s.hotel,room:s.room,extras:s.extras,
- notes:$('#notes').value.trim(),style:styleV(),intent:intentV(),ref:REF,
+ notes:$('#notes').value.trim(),style:styleV(),flights:flightsV(),ref:REF,
  website:$('input[name=website]').value,sid,event_id:eid,consent:consent==='granted',fbp:consent==='granted'?cookie('_fbp'):'',fbc:consent==='granted'?(cookie('_fbc')||LS.get('jv_fbc',1)||''):'',url:location.href.split('#')[0],utm}};
 
 /* ---------- send ---------- */
@@ -782,7 +779,7 @@ $('#qf').addEventListener('submit',async e=>{e.preventDefault();
  for(let k=1;k<N;k++)if(!stepOk(k,0)){go(k);setTimeout(()=>stepOk(k,2),50);return}
  const eid=`lead.${sid}.${Date.now().toString(36)}`;
  // discreet reference: the first letter tells the agency the lead quality (H hot, W warm, C cold)
- REF={hot:'H',warm:'W',cold:'C'}[scoreOf(styleV(),intentV())]+String(1000+Math.floor(Math.random()*9000));
+ REF={hot:'H',warm:'W',cold:'C'}[scoreOf(styleV(),mode()==='exact'?'exact':'flex')]+String(1000+Math.floor(Math.random()*9000));
  if(ONLINE&&(CFG.storage||CFG.whatsapp||CFG.discord)){const b=$('#next');b.setAttribute('aria-busy','true');$('#nextT').textContent='שולחים…';let ok=false;
   try{const r=await fetch(API+'/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload(eid))});ok=r.ok}catch(err){ok=false}
   b.removeAttribute('aria-busy');$('#nextT').textContent='שליחת הבקשה';
