@@ -42,7 +42,7 @@ module.exports = async (req, res) => {
     return U.send(res, blocked ? 429 : 401, { ok: false, reason: blocked ? 'too_many' : 'auth' });
   }
   const st = {
-    storage: store.enabled(), whatsapp: Boolean(U.WA.key), pixel: U.META.pixel || null, capi: U.metaOn(),
+    storage: store.enabled(), whatsapp: Boolean(U.WA.key), discord: U.discordOn(), pixel: U.META.pixel || null, capi: U.metaOn(),
   };
   try {
     if (op === 'status') return U.send(res, 200, { ok: true, ...st });

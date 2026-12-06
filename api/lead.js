@@ -30,6 +30,28 @@ function message(L) {
   return out.join('\n');
 }
 
+function discordPayload(L) {
+  const icon = { hot: '🔥', warm: '🌤️', cold: '❄️' }[L.score];
+  const kids = L.childAges.length ? `${L.childAges.length} (גילאים בזמן החופשה: ${L.childAges.map(ageTxt).join(', ')})` : '0';
+  const f = (name, value, inline = true) => (value === '' || value === null || value === undefined ? null : { name, value: String(value).slice(0, 1024), inline });
+  const fields = [
+    f('דירוג', `${icon} ${SCORES[L.score]}`), f('מספר פנייה', L.ref), f('מתי רוצים להזמין', INTENTS[L.intent]),
+    f('סגנון החופשה', STYLES[L.style], false),
+    f('שם', L.name), f('טלפון', `${L.phone}\nhttps://wa.me/${U.normPhone(L.phone)}`), f('חזרה מועדפת', L.contactPref), f('אימייל', L.email),
+    f('תאריכים', datesText(L), false),
+    f('לילות', L.nights), f('מבוגרים', L.adults), f('ילדים', kids),
+    f('מלון', L.hotel), f('חדר', L.roomLabel), f('חוויות', L.extras.join(', ')),
+    f('בקשה מיוחדת', L.notes, false),
+    f('מקור', Object.entries(L.utm || {}).map(([k, v]) => `${k}=${v}`).join(' · '), false),
+  ].filter(Boolean);
+  return {
+    username: 'Joseph Voyages | לידים',
+    content: `${icon} ${SCORES[L.score]}: ${L.name}, ${INTENTS[L.intent]}`.slice(0, 1900),
+    allowed_mentions: { parse: [] },
+    embeds: [{ title: 'ליד חדש מהאתר | Disneyland Paris', color: { hot: 0xe4572e, warm: 0xe0a526, cold: 0x4a7bd0 }[L.score], fields, footer: { text: `מספר פנייה ${L.ref}` }, timestamp: L.createdAt }],
+  };
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return U.send(res, 405, { ok: false }); }
   const b = U.body(req);
@@ -76,7 +98,8 @@ module.exports = async (req, res) => {
     try { await store.pipe([['HSET', 'jv:leads', L.id, JSON.stringify(L)], ['ZADD', 'jv:leads:t', String(Date.now()), L.id]]); stored = true; }
     catch (e) { console.error('lead store', e.message); }
   }
-  const notified = await U.whatsapp(message(L));
+  const [toWhatsApp, toDiscord] = await Promise.all([U.whatsapp(message(L)), U.discord(discordPayload(L))]);
+  const notified = toWhatsApp || toDiscord;
   await U.count(['lead', `lead_${L.score}`, ...(L.score !== 'cold' ? ['qualified'] : [])], sid || null);
 
   if (L.consent && U.metaOn()) {
@@ -86,6 +109,7 @@ module.exports = async (req, res) => {
     await U.capi(ev);
   }
   if (!stored && !notified) return U.send(res, 502, { ok: false, reason: 'not_delivered' });
-  return U.send(res, 200, { ok: true, stored, notified, score: L.score });
+  return U.send(res, 200, { ok: true, stored, notified, discord: toDiscord, score: L.score });
 };
 module.exports.message = message;
+module.exports.discordPayload = discordPayload;

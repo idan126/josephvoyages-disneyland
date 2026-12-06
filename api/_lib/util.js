@@ -83,6 +83,20 @@ async function whatsapp(text) {
   } catch (e) { console.error('CallMeBot', e.message); return false; }
 }
 
+// ---- Discord channel webhook (optional): DISCORD_WEBHOOK_URL ----
+const DISCORD = (process.env.DISCORD_WEBHOOK_URL || '').trim();
+const discordOn = () => /^https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.test(DISCORD);
+async function discord(payload) {
+  if (!discordOn()) return false;
+  try {
+    const r = await fetch(DISCORD + (DISCORD.includes('?') ? '&' : '?') + 'wait=true', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(8000),
+    });
+    if (!r.ok) console.error('Discord', r.status, (await r.text()).slice(0, 200));
+    return r.ok;
+  } catch (e) { console.error('Discord', e.message); return false; }
+}
+
 // Lead quality from the questionnaire:
 //   hot:  wants to book within two weeks and is after a luxury or balanced stay
 //   warm: wants to book this month, or soon but is after the best value
@@ -96,4 +110,4 @@ function scoreOf(style, intent) {
 
 function send(res, code, obj) { res.setHeader('Cache-Control', 'no-store'); return res.status(code).json(obj); }
 
-module.exports = { clean, sha256, body, ipOf, today, limited, count, capi, metaOn, META, userData, whatsapp, WA, scoreOf, normPhone, send };
+module.exports = { discord, discordOn, clean, sha256, body, ipOf, today, limited, count, capi, metaOn, META, userData, whatsapp, WA, scoreOf, normPhone, send };

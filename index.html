@@ -589,7 +589,7 @@ const utm=LS.get('jv_utm',1)||{};
 {const q=new URLSearchParams(location.search);let ch=false;for(const k of['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'])if(q.get(k)){utm[k]=q.get(k).slice(0,120);ch=true}
  if(ch)LS.set('jv_utm',utm,1);if(q.get('fbclid')&&!LS.get('jv_fbc',1))LS.set('jv_fbc',`fb.1.${Date.now()}.${q.get('fbclid')}`,1)}
 const cookie=n=>{const m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''};
-let CFG={storage:false,whatsapp:false,pixel:null,pricing:false};
+let CFG={storage:false,whatsapp:false,discord:false,pixel:null};
 const cfgReady=ONLINE?fetch('/api/config',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j)CFG=j}).catch(()=>{}):Promise.resolve();
 let consent=LS.get('jv_consent');               // 'granted' | 'denied' | null
 const sentEv=new Set(LS.get('jv_ev',1)||[]);let queue=[],qt=0;
@@ -783,7 +783,7 @@ $('#qf').addEventListener('submit',async e=>{e.preventDefault();
  const eid=`lead.${sid}.${Date.now().toString(36)}`;
  // discreet reference: the first letter tells the agency the lead quality (H hot, W warm, C cold)
  REF={hot:'H',warm:'W',cold:'C'}[scoreOf(styleV(),intentV())]+String(1000+Math.floor(Math.random()*9000));
- if(ONLINE&&(CFG.storage||CFG.whatsapp)){const b=$('#next');b.setAttribute('aria-busy','true');$('#nextT').textContent='שולחים…';let ok=false;
+ if(ONLINE&&(CFG.storage||CFG.whatsapp||CFG.discord)){const b=$('#next');b.setAttribute('aria-busy','true');$('#nextT').textContent='שולחים…';let ok=false;
   try{const r=await fetch(API+'/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload(eid))});ok=r.ok}catch(err){ok=false}
   b.removeAttribute('aria-busy');$('#nextT').textContent='שליחת הבקשה';
   if(ok&&pixelOn())fbq('track','Lead',{},{eventID:eid});

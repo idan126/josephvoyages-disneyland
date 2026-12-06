@@ -201,7 +201,8 @@ $('#sDays').addEventListener('change',loadStats);
 /* ---------- status ---------- */
 function renderStatus(){const Y='<span class="y">מחובר</span>',N='<span class="n">לא מחובר</span>';
  $('#st').innerHTML=[[ST.storage,'אחסון לידים ונתונים','ב Vercel: Storage ← Upstash for Redis ← Connect לפרויקט. המשתנים KV_REST_API_URL ו KV_REST_API_TOKEN מתווספים לבד.'],
-  [true,'סיסמת ניהול','ADMIN_PASSWORD'],[ST.whatsapp,'הודעת וואטסאפ אוטומטית על כל ליד','CALLMEBOT_APIKEY. בלי זה, הלקוח שולח את הפרטים בוואטסאפ שלו.'],
+  [true,'סיסמת ניהול','ADMIN_PASSWORD'],[ST.discord,'כל ליד נשלח לערוץ Discord','DISCORD_WEBHOOK_URL (הקישור של ה Webhook מהגדרות הערוץ ב Discord)'],
+  [ST.whatsapp,'הודעת וואטסאפ אוטומטית על כל ליד','CALLMEBOT_APIKEY. בלי Discord או CallMeBot, הלקוח שולח את הפרטים בוואטסאפ שלו.'],
   [!!ST.pixel,'Meta Pixel','META_PIXEL_ID (מזהה הפיקסל מ Events Manager)'],[ST.capi,'Meta Conversions API','META_CAPI_TOKEN (נוצר ב Events Manager ← Settings ← Conversions API). לבדיקה אפשר להוסיף META_TEST_EVENT_CODE.']]
   .map(([ok,t,d])=>`<li>${ok?Y:N}<div><b>${t}</b><div class="note">${d}</div></div></li>`).join('')}
 
