@@ -9,6 +9,8 @@ const ageTxt = a => (a === 0 ? 'פחות משנה' : a === 1 ? 'שנה' : `${a} 
 const heDate = t => new Date(t).toLocaleDateString('he-IL', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
 const heMonth = m => { const [y, mo] = m.split('-').map(Number); return new Date(Date.UTC(y, mo - 1, 1)).toLocaleDateString('he-IL', { timeZone: 'UTC', month: 'long', year: 'numeric' }); };
 const DAY = 86400000;
+const agesList = L => L.childAges.map((a, i) => `ילד/ה ${i + 1}: ${ageTxt(a)}`).join('\n');
+const party = L => `${L.adults} מבוגרים` + (L.childAges.length ? ` + ${L.childAges.length} ילדים (גילאים ${L.childAges.map(a => (a === 0 ? 'פחות משנה' : a)).join(', ')})` : '');
 
 function datesText(L) {
   if (L.dateMode === 'month') return `גמיש, ב${heMonth(L.month)}`;
@@ -17,11 +19,10 @@ function datesText(L) {
 }
 function message(L) {
   const icon = { hot: '🔥', warm: '🌤️', cold: '❄️' }[L.score];
-  const kids = L.childAges.length ? `${L.childAges.length} (גילאים בזמן החופשה: ${L.childAges.map(ageTxt).join(', ')})` : '0';
   const rows = [
     ['דירוג', `${icon} ${SCORES[L.score]}`], ['מספר פנייה', L.ref], ['סגנון החופשה', STYLES[L.style]], ['הצעה לטיסות', FLIGHTS[L.flights]], null,
     ['שם', L.name], ['טלפון', L.phone], ['אימייל', L.email], ['חזרה מועדפת', L.contactPref], null,
-    ['תאריכים', datesText(L)], ['לילות', String(L.nights)], ['מבוגרים', String(L.adults)], ['ילדים', kids],
+    ['תאריכים', datesText(L)], ['לילות', String(L.nights)], ['מבוגרים', String(L.adults)], ['ילדים', String(L.childAges.length)], ['גילאי הילדים בזמן החופשה', L.childAges.map(ageTxt).join(', ')],
     ['מלון', L.hotel], ['חדר', L.roomLabel], ['חוויות', L.extras.join(', ')], ['בקשה מיוחדת', L.notes],
   ];
   const out = ['*ליד חדש מהאתר | Disneyland Paris*', ''];
@@ -32,21 +33,21 @@ function message(L) {
 
 function discordPayload(L) {
   const icon = { hot: '🔥', warm: '🌤️', cold: '❄️' }[L.score];
-  const kids = L.childAges.length ? `${L.childAges.length} (גילאים בזמן החופשה: ${L.childAges.map(ageTxt).join(', ')})` : '0';
   const f = (name, value, inline = true) => (value === '' || value === null || value === undefined ? null : { name, value: String(value).slice(0, 1024), inline });
   const fields = [
     f('דירוג', `${icon} ${SCORES[L.score]}`), f('מספר פנייה', L.ref), f('הצעה לטיסות', FLIGHTS[L.flights]),
     f('סגנון החופשה', STYLES[L.style], false),
     f('שם', L.name), f('טלפון', `${L.phone}\nhttps://wa.me/${U.normPhone(L.phone)}`), f('חזרה מועדפת', L.contactPref), f('אימייל', L.email),
     f('תאריכים', datesText(L), false),
-    f('לילות', L.nights), f('מבוגרים', L.adults), f('ילדים', kids),
+    f('לילות', L.nights), f('מבוגרים', L.adults), f('ילדים', L.childAges.length),
+    f('גילאי הילדים בזמן החופשה', agesList(L), false),
     f('מלון', L.hotel), f('חדר', L.roomLabel), f('חוויות', L.extras.join(', ')),
     f('בקשה מיוחדת', L.notes, false),
     f('מקור', Object.entries(L.utm || {}).map(([k, v]) => `${k}=${v}`).join(' · '), false),
   ].filter(Boolean);
   return {
     username: 'Joseph Voyages | לידים',
-    content: `${icon} ${SCORES[L.score]}: ${L.name}${L.flights === 'yes' ? ', כולל טיסות' : ''}`.slice(0, 1900),
+    content: `${icon} ${SCORES[L.score]}: ${L.name}, ${party(L)}${L.flights === 'yes' ? ', כולל טיסות' : ''}`.slice(0, 1900),
     allowed_mentions: { parse: [] },
     embeds: [{ title: 'ליד חדש מהאתר | Disneyland Paris', color: { hot: 0xe4572e, warm: 0xe0a526, cold: 0x4a7bd0 }[L.score], fields, footer: { text: `מספר פנייה ${L.ref}` }, timestamp: L.createdAt }],
   };
