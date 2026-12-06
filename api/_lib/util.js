@@ -25,18 +25,30 @@ async function limited(name, ip, max, windowSec) {
   return n > max;
 }
 
-// funnel counters: one hash per day, field = event name
-async function count(events, sid) {
-  if (!store.enabled() || !events.length) return;
-  const day = today(), key = `jv:st:${day}`;
+// funnel counters: one hash per day and one per hour (UTC hour number), field = event name.
+// Visits also record the channel and device type, without anything that identifies the visitor.
+const hourNo = (t = Date.now()) => Math.floor(t / 3600000);
+async function count(events, sid, meta) {
+  if (!store.enabled() || !events.length) return [];
+  const day = today(), key = `jv:st:${day}`, H = hourNo(), hk = `jv:hr:${H}`, KEEP = String(10 * 86400);
   try {
     let list = events;
     if (sid) {
       const res = await store.pipe(events.map(e => ['SET', `jv:sd:${sid}:${e}`, '1', 'NX', 'EX', '172800']));
       list = events.filter((e, i) => res[i] === 'OK');
     }
-    if (list.length) await store.pipe([...list.map(e => ['HINCRBY', key, e, '1']), ['EXPIRE', key, String(400 * 86400)]]);
-  } catch (e) { console.error('stats', e.message); }
+    if (list.length) {
+      const cmds = [...list.map(e => ['HINCRBY', key, e, '1']), ['EXPIRE', key, String(400 * 86400)], ...list.map(e => ['HINCRBY', hk, e, '1']), ['EXPIRE', hk, KEEP]];
+      if (meta && list.includes('visit')) {
+        const sk = `jv:hs:${H}`;
+        if (meta.src) cmds.push(['HINCRBY', sk, 'src:' + meta.src, '1']);
+        if (meta.dev) cmds.push(['HINCRBY', sk, 'dev:' + meta.dev, '1']);
+        cmds.push(['EXPIRE', sk, KEEP]);
+      }
+      await store.pipe(cmds);
+    }
+    return list;
+  } catch (e) { console.error('stats', e.message); return []; }
 }
 
 // ---- Meta Conversions API ----
@@ -83,13 +95,21 @@ async function whatsapp(text) {
   } catch (e) { console.error('CallMeBot', e.message); return false; }
 }
 
-// ---- Discord channel webhook (optional): DISCORD_WEBHOOK_URL ----
+// ---- Discord channel webhooks (optional) ----
+// DISCORD_WEBHOOK_URL: leads.  DISCORD_VISITS_WEBHOOK_URL: a ping per visit and the hourly report
+// (without it, the hourly report goes to the leads channel and there is no ping per visit).
 const DISCORD = (process.env.DISCORD_WEBHOOK_URL || '').trim();
-const discordOn = () => /^https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.test(DISCORD);
-async function discord(payload) {
-  if (!discordOn()) return false;
+const DISCORD_VISITS = (process.env.DISCORD_VISITS_WEBHOOK_URL || '').trim();
+const okHook = u => /^https:\/\/(?:\w+\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.test(u);
+const discordOn = () => okHook(DISCORD);
+const visitsOn = () => okHook(DISCORD_VISITS);
+const statsOn = () => visitsOn() || discordOn();
+const discord = payload => (discordOn() ? post(DISCORD, payload) : Promise.resolve(false));
+const discordVisits = payload => (visitsOn() ? post(DISCORD_VISITS, payload) : Promise.resolve(false));
+const discordStats = payload => (visitsOn() ? post(DISCORD_VISITS, payload) : discord(payload));
+async function post(url, payload) {
   try {
-    const r = await fetch(DISCORD + (DISCORD.includes('?') ? '&' : '?') + 'wait=true', {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'wait=true', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) console.error('Discord', r.status, (await r.text()).slice(0, 200));
@@ -109,4 +129,4 @@ function scoreOf(style, dateMode) {
 
 function send(res, code, obj) { res.setHeader('Cache-Control', 'no-store'); return res.status(code).json(obj); }
 
-module.exports = { discord, discordOn, clean, sha256, body, ipOf, today, limited, count, capi, metaOn, META, userData, whatsapp, WA, scoreOf, normPhone, send };
+module.exports = { hourNo, discordVisits, discordStats, visitsOn, statsOn, discord, discordOn, clean, sha256, body, ipOf, today, limited, count, capi, metaOn, META, userData, whatsapp, WA, scoreOf, normPhone, send };

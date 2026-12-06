@@ -587,6 +587,11 @@ let sid=LS.get('jv_sid',1);if(!sid){sid=rid();LS.set('jv_sid',sid,1)}
 const utm=LS.get('jv_utm',1)||{};
 {const q=new URLSearchParams(location.search);let ch=false;for(const k of['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'])if(q.get(k)){utm[k]=q.get(k).slice(0,120);ch=true}
  if(ch)LS.set('jv_utm',utm,1);if(q.get('fbclid')&&!LS.get('jv_fbc',1))LS.set('jv_fbc',`fb.1.${Date.now()}.${q.get('fbclid')}`,1)}
+const SRC=(()=>{const ua=navigator.userAgent,s=String(utm.utm_source||'').toLowerCase();let r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+ const m=x=>/instagram|^ig$/.test(x)?'instagram':/facebook|^fb$|meta/.test(x)?'facebook':/google/.test(x)?'google':/whatsapp|wa\.me/.test(x)?'whatsapp':/tiktok/.test(x)?'tiktok':'';
+ if(s)return m(s)||'other';if(/Instagram/.test(ua))return'instagram';if(/FBAN|FBAV|FB_IAB/.test(ua)||utm.fbclid)return'facebook';
+ if(r&&r!==location.hostname)return m(r)||'other';return'direct'})();
+const DEV=/Mobi|Android|iPhone|iPad/.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches)?'mobile':'desktop';
 const cookie=n=>{const m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):''};
 let CFG={storage:false,whatsapp:false,discord:false,pixel:null};
 const cfgReady=ONLINE?fetch('/api/config',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j)CFG=j}).catch(()=>{}):Promise.resolve();
@@ -595,7 +600,7 @@ const sentEv=new Set(LS.get('jv_ev',1)||[]);let queue=[],qt=0;
 const META={visit:['track','PageView'],form_start:['trackCustom','QuoteStart'],step_5:['track','ViewContent']};
 const pixelOn=()=>Boolean(CFG.pixel&&consent==='granted'&&window.fbq);
 const flush=()=>{if(!ONLINE||!queue.length)return;const events=queue;queue=[];
- const body=JSON.stringify({sid,events,consent:consent==='granted',fbp:consent==='granted'?cookie('_fbp'):'',fbc:consent==='granted'?(cookie('_fbc')||LS.get('jv_fbc',1)||''):'',url:location.href.split('#')[0]});
+ const body=JSON.stringify({sid,events,src:SRC,dev:DEV,consent:consent==='granted',fbp:consent==='granted'?cookie('_fbp'):'',fbc:consent==='granted'?(cookie('_fbc')||LS.get('jv_fbc',1)||''):'',url:location.href.split('#')[0]});
  try{fetch(API+'/track',{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:true}).catch(()=>{})}catch(e){}};
 const ev=(name,again)=>{if(sentEv.has(name)&&!again)return;sentEv.add(name);LS.set('jv_ev',[...sentEv],1);
  const id=`${name}.${sid}`;queue.push({name,id});clearTimeout(qt);qt=setTimeout(flush,250);

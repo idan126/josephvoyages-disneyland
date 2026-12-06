@@ -1,0 +1,12 @@
+# Asks the site to send the hourly visits report to Discord (it sends each hour once, even if called again).
+name: Hourly visits report
+on:
+  schedule:
+    - cron: '3 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: curl -sS -m 30 https://josephvoy-disneyland.vercel.app/api/report || true
