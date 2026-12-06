@@ -1,5 +1,5 @@
 // The choices the site offers. Admin pricing keys rooms as "<hotel>|<room id>".
-const DLH_ROOMS = [['classic', 'חדר קלאסיק'], ['deluxe', 'חדר דלוקס'], ['deluxe-family', 'דלוקס משפחתי']];
+const DLH_ROOMS = [['classic', 'Classic'], ['deluxe', 'Deluxe']];
 const GEN_ROOMS = [['standard', 'חדר רגיל'], ['family', 'חדר משפחתי'], ['suite', 'סוויטה']];
 const HOTELS = ['Disneyland Hotel', 'Disney Hotel New York The Art of Marvel', 'Disney Newport Bay Club', 'Disney Sequoia Lodge',
   'Disney Hotel Cheyenne', 'Disney Hotel Santa Fe', 'Disney Davy Crockett Ranch'];

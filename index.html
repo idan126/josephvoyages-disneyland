@@ -146,6 +146,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--navy);bo
 .rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .rooms .opt{padding-left:44px}
 .rooms .opt:last-child:nth-child(odd){grid-column:1/-1}
+.rooms.one{grid-template-columns:minmax(0,1fr)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px 10px 18px;border-radius:999px;font-weight:500;font-size:.96rem}
 .chip .ck{position:static;margin:0;width:20px;height:20px;flex:none}
@@ -610,14 +611,13 @@ function consentBar(){if(!CFG.pixel||consent)return;const b=$('#consent');b.hidd
 
 /* ---------- rooms ---------- */
 const OK='<span class="ck"><svg aria-hidden="true"><use href="#ok"/></svg></span>';
-const DLH=[['classic','חדר קלאסיק','ללא החוויות'],['deluxe','חדר דלוקס','עם כל החוויות'],
- ['deluxe-family','דלוקס משפחתי','יותר מרווח, ומגיע עם הטבות: קבלת פנים נסיכותית, כניסה לטרקלין, ארוחת בוקר עם הנסיכות ומיקי והחברים, וגם Afternoon Tea']];
+const DLH=[['classic','Classic','ללא החוויות'],['deluxe','Deluxe','עם כל החבילות: קבלת פנים נסיכותית, כניסה לטרקלין, ארוחת בוקר עם הנסיכות ומיקי והחברים, וגם Afternoon Tea']];
 const GEN=[['standard','חדר רגיל','החדר הסטנדרטי במלון'],['family','חדר משפחתי','מרווח למשפחות'],['suite','סוויטה','בהתאם לזמינות במלון'],['recommend','תמליצו לנו','נבחר את המתאים עבורכם']];
 const rooms=()=>$('#hotel').value==='Disneyland Hotel'?DLH:GEN;
 const roomId=()=>($('input[name=room]:checked')||{}).value||'';
 const roomLabel=v=>{const r=[...DLH,...GEN].find(x=>x[0]===v);return r?r[1]:''};
 const drawRooms=keep=>{const cur=keep||roomId();
- $('#rooms').innerHTML=rooms().map(r=>`<label class="opt"><input type="radio" name="room" value="${r[0]}"${r[0]===cur?' checked':''}><b>${esc(r[1])}</b><small>${esc(r[2])}</small>${OK}</label>`).join('')};
+ $('#rooms').classList.toggle('one',rooms().length<=2);$('#rooms').innerHTML=rooms().map(r=>`<label class="opt"><input type="radio" name="room" value="${r[0]}"${r[0]===cur?' checked':''}><b>${esc(r[1])}</b><small>${esc(r[2])}</small>${OK}</label>`).join('')};
 $('#hotel').addEventListener('change',()=>{drawRooms();changed()});
 
 /* ---------- steppers ---------- */
